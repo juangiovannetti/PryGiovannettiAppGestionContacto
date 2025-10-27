@@ -50,8 +50,8 @@
             lblContacto.ForeColor = SystemColors.ActiveCaptionText;
             lblContacto.Location = new Point(33, 33);
             lblContacto.Name = "lblContacto";
-            lblContacto.Size = new Size(60, 17);
-            lblContacto.TabIndex = 0;
+            lblContacto.Size = new Size(80, 23);
+            lblContacto.TabIndex = 11;
             lblContacto.Text = "Contacto";
             // 
             // lblNumero
@@ -61,8 +61,8 @@
             lblNumero.ForeColor = SystemColors.ActiveCaptionText;
             lblNumero.Location = new Point(37, 91);
             lblNumero.Name = "lblNumero";
-            lblNumero.Size = new Size(56, 17);
-            lblNumero.TabIndex = 1;
+            lblNumero.Size = new Size(73, 23);
+            lblNumero.TabIndex = 10;
             lblNumero.Text = "Número";
             // 
             // btnAgendar
@@ -74,7 +74,7 @@
             btnAgendar.Location = new Point(184, 131);
             btnAgendar.Name = "btnAgendar";
             btnAgendar.Size = new Size(86, 29);
-            btnAgendar.TabIndex = 4;
+            btnAgendar.TabIndex = 2;
             btnAgendar.Text = "Agendar";
             btnAgendar.UseVisualStyleBackColor = false;
             btnAgendar.Click += btnAgendar_Click;
@@ -87,7 +87,7 @@
             btnCancelar.Location = new Point(98, 131);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(80, 29);
-            btnCancelar.TabIndex = 6;
+            btnCancelar.TabIndex = 3;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
@@ -98,27 +98,27 @@
             mtbNumero.Location = new Point(135, 90);
             mtbNumero.Mask = "(999)000-0000";
             mtbNumero.Name = "mtbNumero";
-            mtbNumero.Size = new Size(100, 22);
-            mtbNumero.TabIndex = 7;
+            mtbNumero.Size = new Size(100, 26);
+            mtbNumero.TabIndex = 1;
             mtbNumero.MaskInputRejected += mtbNumero_MaskInputRejected;
             mtbNumero.TextChanged += mtbNumero_TextChanged;
             // 
             // lstResultado
             // 
             lstResultado.FormattingEnabled = true;
-            lstResultado.ItemHeight = 13;
+            lstResultado.ItemHeight = 19;
             lstResultado.Location = new Point(33, 182);
             lstResultado.Name = "lstResultado";
-            lstResultado.Size = new Size(233, 95);
-            lstResultado.TabIndex = 8;
+            lstResultado.Size = new Size(233, 80);
+            lstResultado.TabIndex = 9;
             // 
             // mtbContacto
             // 
             mtbContacto.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             mtbContacto.Location = new Point(135, 36);
             mtbContacto.Name = "mtbContacto";
-            mtbContacto.Size = new Size(135, 25);
-            mtbContacto.TabIndex = 9;
+            mtbContacto.Size = new Size(135, 29);
+            mtbContacto.TabIndex = 0;
             mtbContacto.TextChanged += txtContacto_TextChanged;
             // 
             // lblCantidad
@@ -128,8 +128,8 @@
             lblCantidad.ForeColor = SystemColors.ActiveCaptionText;
             lblCantidad.Location = new Point(29, 296);
             lblCantidad.Name = "lblCantidad";
-            lblCantidad.Size = new Size(60, 17);
-            lblCantidad.TabIndex = 10;
+            lblCantidad.Size = new Size(79, 23);
+            lblCantidad.TabIndex = 8;
             lblCantidad.Text = "Cantidad";
             // 
             // lblFecha
@@ -139,8 +139,8 @@
             lblFecha.ForeColor = SystemColors.ActiveCaptionText;
             lblFecha.Location = new Point(29, 337);
             lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(41, 17);
-            lblFecha.TabIndex = 13;
+            lblFecha.Size = new Size(54, 23);
+            lblFecha.TabIndex = 7;
             lblFecha.Text = "Fecha";
             // 
             // lblCantidadContactos
@@ -149,7 +149,7 @@
             lblCantidadContactos.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblCantidadContactos.Location = new Point(111, 296);
             lblCantidadContactos.Name = "lblCantidadContactos";
-            lblCantidadContactos.Size = new Size(0, 20);
+            lblCantidadContactos.Size = new Size(0, 25);
             lblCantidadContactos.TabIndex = 18;
             // 
             // lblCantidadContacto
@@ -158,8 +158,8 @@
             lblCantidadContacto.ForeColor = SystemColors.ActiveCaptionText;
             lblCantidadContacto.Location = new Point(99, 296);
             lblCantidadContacto.Name = "lblCantidadContacto";
-            lblCantidadContacto.Size = new Size(19, 13);
-            lblCantidadContacto.TabIndex = 19;
+            lblCantidadContacto.Size = new Size(27, 19);
+            lblCantidadContacto.TabIndex = 4;
             lblCantidadContacto.Text = "---";
             // 
             // btnVerContactos
@@ -170,7 +170,7 @@
             btnVerContactos.Location = new Point(184, 376);
             btnVerContactos.Name = "btnVerContactos";
             btnVerContactos.Size = new Size(119, 29);
-            btnVerContactos.TabIndex = 20;
+            btnVerContactos.TabIndex = 6;
             btnVerContactos.Text = "Ver Contacto";
             btnVerContactos.UseVisualStyleBackColor = false;
             btnVerContactos.Click += btnVerContactos_Click;
@@ -180,13 +180,13 @@
             mtbFecha.Location = new Point(98, 332);
             mtbFecha.Mask = "00/00/0000 00:00";
             mtbFecha.Name = "mtbFecha";
-            mtbFecha.Size = new Size(100, 22);
-            mtbFecha.TabIndex = 21;
+            mtbFecha.Size = new Size(100, 26);
+            mtbFecha.TabIndex = 5;
             mtbFecha.ValidatingType = typeof(DateTime);
             // 
             // frmInicio
             // 
-            AutoScaleDimensions = new SizeF(6F, 13F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLightLight;
             ClientSize = new Size(331, 426);

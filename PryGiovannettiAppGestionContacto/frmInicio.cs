@@ -29,6 +29,11 @@ namespace PryGiovannettiAppGestionContacto
             //grabo en el vector con el indice
             vecContacto[indice] = mtbContacto.Text;
             vecTelefono[indice] = mtbNumero.Text;
+            vContacto = mtbContacto.Text;
+            vNumero = mtbNumero.Text;
+
+            lstResultado.Items.Add("Contacto: " + vContacto
+               + " Número:" + vNumero);
 
             //Limpiar controles
             mtbContacto.Text = "";
@@ -40,8 +45,20 @@ namespace PryGiovannettiAppGestionContacto
             mtbNumero.Text = ("cantidad de contactos" + vContador);
             mtbContacto.Text = Convert.ToString(vContador);
             lblCantidadContacto.Text = Convert.ToString(vContador);
+            mtbFecha.Text = Convert.ToString(vFecha);
             indice++;
 
+            
+
+            //validar que no este lleno el array
+            if (indice == 5)
+            {
+                btnAgendar.Enabled = false;
+                MessageBox.Show("El array se encuentra lleno", "Registro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            mtbContacto.Focus();
         }
 
 
@@ -74,6 +91,8 @@ namespace PryGiovannettiAppGestionContacto
         {
             mtbContacto.Text = "";
             mtbNumero.Text = "";
+            mtbContacto.Focus();
+            btnAgendar.Enabled = false;
         }
 
         private void frmInicio_Load(object sender, EventArgs e)

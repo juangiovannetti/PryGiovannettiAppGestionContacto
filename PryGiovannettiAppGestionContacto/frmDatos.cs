@@ -25,7 +25,17 @@ namespace PryGiovannettiAppGestionContacto
 
         private void frmVerContacto_Load(object sender, EventArgs e)
         {
-            
+            //mostramos la primera posición del array y deshabilitamos el btnAtras para evitar errores
+            lblDatos.Text = vecContacto[0];
+            btnAtras.Enabled = false;
+
+            //Recorremos el array hasta que se finalice o encuentre una posición vacia, luego mostramos
+            while (indice < vecContacto.Length && !string.IsNullOrEmpty(vecContacto[indice]))
+            {
+                //Acumulamos los valores en la variable auxiliar 
+                resultado += vecContacto[indice] + '\n';
+                indice++;
+            }
 
             lblDatos.Text = vecContacto[0];
 
@@ -36,6 +46,7 @@ namespace PryGiovannettiAppGestionContacto
         private void btnSiguiente_Click(object sender, EventArgs e)
         {
             //muestra el valor siguiente a la posicion actual del array
+            indice = 0;
             indice++; // indice = indice + 1
             lblDatos.Text = vecContacto[indice];
 
@@ -65,7 +76,7 @@ namespace PryGiovannettiAppGestionContacto
             lblDatos.Text = vecContacto[indice];
 
             //validacion si estamos en posicion 0, se deshabilita el btnAtras
-             if (vecContacto.Length <= (indice - 1))
+             if (vecContacto.Length == (indice - 1))
             {
                 btnAtras.Enabled = false;
             }
