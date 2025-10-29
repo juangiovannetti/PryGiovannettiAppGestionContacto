@@ -20,9 +20,16 @@ namespace PryGiovannettiAppGestionContacto
         public string[] vecContacto = new string[5];
         int indice = 0;
 
+        private int indiceActual = 0; // Índice usado para la navegación
+        private int totalContactos = 0; // Almacena cuántos contactos reales hay
+
         //variable auxiliar para concatenar y mostrar al array
         string resultado = "";
 
+
+        //Variables para grilla
+        int fila = 0;
+        int col = 0;
         private void frmVerContacto_Load(object sender, EventArgs e)
         {
             //mostramos la primera posición del array y deshabilitamos el btnAtras para evitar errores
@@ -40,6 +47,43 @@ namespace PryGiovannettiAppGestionContacto
             lblDatos.Text = vecContacto[0];
 
 
+            //Configurar la primera columna para que sea de sólo lectura
+            dgvDatosContacto.Columns[0].ReadOnly = true;
+            dgvDatosContacto.Columns[1].ReadOnly = true;
+
+            //Mostrar datos almacenados en la grilla
+            // Limpiamos filas anteriores
+            dgvDatosContacto.Rows.Clear();
+            totalContactos = 0;
+
+            // Si no tenés columnas en el diseñador, las creamos
+            if (dgvDatosContacto.Columns.Count == 0)
+            {
+                dgvDatosContacto.Rows.Add(vecContacto[indice]);
+                dgvDatosContacto.Rows.Add(vecContacto[indice]);
+            }
+
+            // Asegura que las columnas existen y son de solo lectura usando los nombres
+            if (dgvDatosContacto.Columns.Contains("colNombres"))
+            {
+                dgvDatosContacto.Columns["colNombres"].ReadOnly = true;
+            }
+            if (dgvDatosContacto.Columns.Contains("ColTelefonos"))
+            {
+                dgvDatosContacto.Columns["ColTelefonos"].ReadOnly = true;
+            }
+            // Recorremos los arrays y agregamos solo las posiciones con datos
+            int max = Math.Min(vecContacto.Length, vecContacto.Length);
+            for (int i = 0; i < max; i++)
+            {
+                // chequeamos que la posición tenga algo
+                if (!string.IsNullOrEmpty(vecContacto[i]) || !string.IsNullOrEmpty(vecContacto[i]))
+                {
+                    dgvDatosContacto.Rows.Add(vecContacto[i], vecContacto[i]);
+
+                    totalContactos++;
+                }
+            }
         }
 
 
@@ -60,13 +104,13 @@ namespace PryGiovannettiAppGestionContacto
             {
                 btnSiguiente.Enabled = true;
             }
-            else 
+            else
             {
                 btnSiguiente.Enabled = false;
             }
 
             //habilitamos el btnAtras que se encuntra deshabilitado
-            btnAtras.Enabled = false;
+            btnAtras.Enabled = true;
         }
 
         private void btnAtras_Click(object sender, EventArgs e)
@@ -76,13 +120,13 @@ namespace PryGiovannettiAppGestionContacto
             lblDatos.Text = vecContacto[indice];
 
             //validacion si estamos en posicion 0, se deshabilita el btnAtras
-             if (vecContacto.Length == (indice - 1))
+            if (vecContacto.Length == (indice - 1))
             {
                 btnAtras.Enabled = false;
             }
 
-             //Validacion para no pasar de la dimension del array
-             if (indice < 5)
+            //Validacion para no pasar de la dimension del array
+            if (indice < 5)
             {
                 btnAtras.Enabled = true;
             }

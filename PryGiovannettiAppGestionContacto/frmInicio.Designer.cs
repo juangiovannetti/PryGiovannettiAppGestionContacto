@@ -28,13 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmInicio));
             lblContacto = new Label();
             lblNumero = new Label();
             btnAgendar = new Button();
             btnCancelar = new Button();
             mtbNumero = new MaskedTextBox();
             lstResultado = new ListBox();
-            mtbContacto = new TextBox();
+            txtContacto = new TextBox();
             lblCantidad = new Label();
             lblFecha = new Label();
             lblCantidadContactos = new Label();
@@ -112,14 +113,14 @@
             lstResultado.Size = new Size(233, 80);
             lstResultado.TabIndex = 9;
             // 
-            // mtbContacto
+            // txtContacto
             // 
-            mtbContacto.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            mtbContacto.Location = new Point(135, 36);
-            mtbContacto.Name = "mtbContacto";
-            mtbContacto.Size = new Size(135, 29);
-            mtbContacto.TabIndex = 0;
-            mtbContacto.TextChanged += txtContacto_TextChanged;
+            txtContacto.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtContacto.Location = new Point(135, 36);
+            txtContacto.Name = "txtContacto";
+            txtContacto.Size = new Size(135, 29);
+            txtContacto.TabIndex = 0;
+            txtContacto.TextChanged += txtContacto_TextChanged;
             // 
             // lblCantidad
             // 
@@ -196,7 +197,7 @@
             Controls.Add(lblCantidadContactos);
             Controls.Add(lblFecha);
             Controls.Add(lblCantidad);
-            Controls.Add(mtbContacto);
+            Controls.Add(txtContacto);
             Controls.Add(lstResultado);
             Controls.Add(mtbNumero);
             Controls.Add(btnCancelar);
@@ -205,7 +206,9 @@
             Controls.Add(lblContacto);
             Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ForeColor = SystemColors.ActiveCaption;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmInicio";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "GESTION AGENDA CONTACTO";
             Load += frmInicio_Load;
             ResumeLayout(false);
@@ -223,7 +226,7 @@
         //private TextBox txtContacto;
         private Label lblCantidad;
         private Label lblFecha;
-        private TextBox mtbContacto;
+        private TextBox txtContacto;
         private Label lblCantidadContactos;
         private Label lblCantidadContacto;
         private Button btnVerContactos;

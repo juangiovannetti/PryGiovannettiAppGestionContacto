@@ -21,29 +21,29 @@ namespace PryGiovannettiAppGestionContacto
 
         private void btnAgendar_Click(object sender, EventArgs e)
         {
-            vContacto = mtbContacto.Text;
+            vContacto = txtContacto.Text;
             vNumero = mtbNumero.Text;
 
             lstResultado.Items.Add("contacto: " + vContacto + "Numero:" + vNumero);
 
             //grabo en el vector con el indice
-            vecContacto[indice] = mtbContacto.Text;
+            vecContacto[indice] = txtContacto.Text;
             vecTelefono[indice] = mtbNumero.Text;
-            vContacto = mtbContacto.Text;
+            vContacto = txtContacto.Text;
             vNumero = mtbNumero.Text;
 
             lstResultado.Items.Add("Contacto: " + vContacto
                + " Número:" + vNumero);
 
             //Limpiar controles
-            mtbContacto.Text = "";
+            txtContacto.Text = "";
             mtbNumero.Text = "";
-            mtbContacto.Focus();
+            txtContacto.Focus();
 
             //Mostrar los resultados usando un contador que acumula
             vContador = vContador + 1;
             mtbNumero.Text = ("cantidad de contactos" + vContador);
-            mtbContacto.Text = Convert.ToString(vContador);
+            txtContacto.Text = Convert.ToString(vContador);
             lblCantidadContacto.Text = Convert.ToString(vContador);
             mtbFecha.Text = Convert.ToString(vFecha);
             indice++;
@@ -58,13 +58,13 @@ namespace PryGiovannettiAppGestionContacto
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            mtbContacto.Focus();
+
         }
 
 
         private void txtContacto_TextChanged(object sender, EventArgs e)
         {
-            if (mtbContacto.Text != "")
+            if (txtContacto.Text != "")
             {
                 mtbNumero.Enabled = true;
             }
@@ -89,9 +89,9 @@ namespace PryGiovannettiAppGestionContacto
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            mtbContacto.Text = "";
+            txtContacto.Text = "";
             mtbNumero.Text = "";
-            mtbContacto.Focus();
+            txtContacto.Focus();
             btnAgendar.Enabled = false;
         }
 
